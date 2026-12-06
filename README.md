@@ -179,4 +179,3 @@ The team members contributed to different parts of the project, including:
 - REST API development and testing.
 - Cloud deployment, documentation, and final submission preparation.
 
-Each member's specific contribution is documented according to the group's task division.
