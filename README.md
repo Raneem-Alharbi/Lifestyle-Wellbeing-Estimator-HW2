@@ -1,31 +1,28 @@
+# Mental Health Lifestyle Estimator
 
-# Mental Health Lifestyle
-
-DS432 - Web Development for Data Science
-
+**DS432 – Web Development for Data Science**  
 Taibah University
 
 ## Project Description
 
-Our project is a website that estimates well-being
-levels based on daily lifestyle habits.
+Mental Health Lifestyle Estimator is a Flask-based web application that estimates users' well-being levels based on their daily lifestyle habits.
 
-Users enter their information and receive a
-simulated result: Low, Medium, or High.
+Users enter their lifestyle information, and the application processes the inputs and provides an estimated well-being level.
 
-The website helps users learn about factors
-that may affect their well-being.
+The project combines frontend development, backend programming, database integration, and machine learning.
 
 ## Project Objectives
 
-- Learn about healthy lifestyle habits.
-- Understand factors related to well-being.
-- Create an interactive website.
-- Practice HTML, CSS, and JavaScript.
+- Develop an interactive web application using Flask.
+- Apply machine learning to estimate well-being levels.
+- Store assessment records using a database.
+- Validate user inputs and handle errors.
+- Practice frontend and backend integration.
+- Test API functionality and application reliability.
 
 ## User Inputs
 
-The website uses six inputs:
+The application uses six inputs:
 
 1. Age
 2. Sleep Hours per Night
@@ -34,98 +31,127 @@ The website uses six inputs:
 5. Exercise Level
 6. Stress Level
 
-## Dataset
-
-Dataset Name: Mental Health Lifestyle Dataset
-
-The dataset contains 3000 records related to
-lifestyle and mental health.
-
-The dataset can be used in future assignments
-to develop a machine learning model.
-
 ## Technologies Used
 
-- HTML: To create the website structure.
-- CSS: To style the website.
-- JavaScript: To validate inputs and display results.
+- **Python:** Backend development and machine learning.
+- **Flask:** Web application framework.
+- **HTML:** Website structure.
+- **CSS:** Styling and responsive design.
+- **JavaScript:** User interaction and frontend functionality.
+- **Machine Learning:** Well-being estimation.
+- **Database:** Storing assessment records.
+- **Pytest:** Automated testing.
+- **REST API:** Backend communication and data handling.
 
-## Project Files
+## Project Structure
 
-- index.html: Home page
-- about.html: About page and team information
-- style.css: Website styling
-- script.js: JavaScript functions
-- images/: Project images
-- script_images/: Testing and validation screenshots
-- README.md: Project documentation
+```text
+Lifestyle-Wellbeing-Estimator-HW2/
+│
+├── app.py
+├── api.py
+├── models.py
+├── predictor.py
+├── train_model.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+│
+├── model/
+│   ├── metrics.json
+│   ├── model_report.txt
+│   └── wellbeing_model.joblib
+│
+├── tests/
+│   ├── test_api.py
+│   └── check_deployed.py
+│
+├── api_evidence/
+├── evidence_images/
+├── script_images/
+├── docs/
+│
+├── static/
+│   ├── images/
+│   ├── script.js
+│   └── style.css
+│
+├── templates/
+│   ├── index.html
+│   ├── about.html
+│   └── records.html
+│
+└── instance/
+    └── wellbeing.db
+```
 
-## How It Works
+## Main Features
 
-1. The user enters the required information.
-2. The website checks the input values.
-3. JavaScript calculates a simulated result.
-4. The result appears without reloading the page.
+### 1. Well-being Estimation
+Users enter their lifestyle information to receive an estimated well-being level.
 
-The possible results are:
+### 2. Machine Learning Model
+The project includes a trained machine learning model used for well-being estimation.
+
+### 3. Database Integration
+The application includes database functionality for managing and storing assessment records.
+
+### 4. REST API
+The application provides API functionality for handling requests and processing input data.
+
+### 5. Input Validation
+The application checks user inputs and handles invalid values, missing fields, and out-of-range values.
+
+### 6. Testing
+Automated tests are included to check API functionality and validate application behavior.
+
+## Well-being Results
+
+The application provides three possible well-being levels:
 
 - Low Well-being
 - Medium Well-being
 - High Well-being
 
-## Database-Ready Feature
-
-Our project includes a Saved Assessments section.
-
-It displays three sample assessment records,
-including lifestyle information and estimated
-well-being levels.
-
-In Homework 1, the records are only examples.
-A real database will be added in Homework 2.
-
 ## How to Run
 
-1. Download and extract the project folder.
-2. Open index.html in a web browser.
-3. Enter the required lifestyle information.
-4. Click the Estimate Well-being button.
-5. View the simulated well-being result.
-6. Use the About link to read about the project.
+1. Download and extract the project.
+2. Open the project folder.
+3. Install the required dependencies:
 
-## Future Development
+```bash
+pip install -r requirements.txt
+```
 
-In future assignments, Flask can be used
-to connect the website to a backend.
+4. Run the Flask application:
 
-A database will be used to save user
-information and assessment results.
+```bash
+python app.py
+```
 
-A real machine learning model can also
-be added later to predict well-being levels.
+5. Open the application using the local address displayed in the terminal.
 
 ## Important Note
 
-The current results are simulated.
-They are not real machine learning
-predictions or medical diagnoses.
+This application provides estimated well-being levels for educational purposes only. It is not a medical diagnostic tool.
 
 ## Group Members
 
 | Member Name | University ID |
-|-------------|---------------|
+|---|---|
 | Amaal Ibrahim Madani | 4453972 |
 | Rana Abdulaziz Aljehani | 4454698 |
 | Raneem Saleem AL-Harbi | 4453591 |
 | Nada Eid Alrashidi | 4455082 |
 | Bariah Aljhny | 4452522 |
 
-## Team Contribution
+## Team Contributions
 
 | Member | Contribution |
-|--------|--------------|
+|---|---|
 | Amaal Ibrahim Madani | Home page (index.html) |
 | Rana Abdulaziz Aljehani | About page, README, and team documentation |
 | Raneem Saleem AL-Harbi | CSS styling and responsive design |
 | Nada Eid Alrashidi | JavaScript and user interaction |
-| Bariah Aljhny | Database-ready feature, testing, validation, and ZIP submission |
+| Bariah Aljhny | Database feature, testing, validation, and ZIP submission |
