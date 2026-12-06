@@ -74,6 +74,7 @@ Lifestyle-Wellbeing-Estimator-HW2/
 ├── evidence_images/
 ├── script_images/
 ├── docs/
+│
 ├── static/
 │   ├── images/
 │   ├── script.js
@@ -91,24 +92,30 @@ Lifestyle-Wellbeing-Estimator-HW2/
 ## Main Features
 
 ### 1. Well-being Estimation
+
 Users enter their lifestyle information to receive an estimated well-being level.
 
 ### 2. Machine Learning Model
+
 The application uses a trained machine learning model to generate well-being predictions.
 
 ### 3. Database Integration
+
 The application uses SQLite and Flask-SQLAlchemy to store and manage assessment records.
 
 ### 4. REST API
+
 The application provides the following endpoints:
 
 - `GET /health`: Checks the service status and model availability.
 - `POST /predict`: Receives lifestyle information in JSON format and returns a prediction.
 
 ### 5. Input Validation
+
 The application validates user inputs and handles missing fields and invalid values.
 
 ### 6. Testing
+
 Automated tests and API checks are included to verify application functionality and input validation.
 
 ## Well-being Results
@@ -178,4 +185,3 @@ The team members contributed to different parts of the project, including:
 - Machine learning model training and integration.
 - REST API development and testing.
 - Cloud deployment, documentation, and final submission preparation.
-
