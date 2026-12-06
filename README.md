@@ -7,9 +7,9 @@ Taibah University
 
 Mental Health Lifestyle Estimator is a Flask-based web application that estimates users' well-being levels based on their daily lifestyle habits.
 
-Users enter their lifestyle information, and the application processes the inputs and provides an estimated well-being level.
+Users enter their lifestyle information, and the application processes the inputs using a trained machine learning model to provide an estimated well-being level.
 
-The project combines frontend development, backend programming, database integration, and machine learning.
+The project combines frontend development, backend programming, database integration, machine learning, and REST API functionality.
 
 ## Project Objectives
 
@@ -17,8 +17,9 @@ The project combines frontend development, backend programming, database integra
 - Apply machine learning to estimate well-being levels.
 - Store assessment records using a database.
 - Validate user inputs and handle errors.
-- Practice frontend and backend integration.
-- Test API functionality and application reliability.
+- Integrate frontend and backend components.
+- Develop and test REST API endpoints.
+- Deploy the application to a cloud platform.
 
 ## User Inputs
 
@@ -35,13 +36,16 @@ The application uses six inputs:
 
 - **Python:** Backend development and machine learning.
 - **Flask:** Web application framework.
+- **Flask-SQLAlchemy:** Database integration.
+- **SQLite:** Local database for storing assessment records.
 - **HTML:** Website structure.
 - **CSS:** Styling and responsive design.
-- **JavaScript:** User interaction and frontend functionality.
-- **Machine Learning:** Well-being estimation.
-- **Database:** Storing assessment records.
+- **JavaScript:** Frontend interaction.
+- **Scikit-learn:** Machine learning model development.
+- **Joblib:** Saving and loading the trained model.
 - **Pytest:** Automated testing.
-- **REST API:** Backend communication and data handling.
+- **REST API:** Backend communication and prediction requests.
+- **Render:** Cloud deployment platform.
 
 ## Project Structure
 
@@ -57,7 +61,6 @@ Lifestyle-Wellbeing-Estimator-HW2/
 ├── README.md
 │
 ├── data/
-│
 ├── model/
 │   ├── metrics.json
 │   ├── model_report.txt
@@ -71,7 +74,6 @@ Lifestyle-Wellbeing-Estimator-HW2/
 ├── evidence_images/
 ├── script_images/
 ├── docs/
-│
 ├── static/
 │   ├── images/
 │   ├── script.js
@@ -92,32 +94,35 @@ Lifestyle-Wellbeing-Estimator-HW2/
 Users enter their lifestyle information to receive an estimated well-being level.
 
 ### 2. Machine Learning Model
-The project includes a trained machine learning model used for well-being estimation.
+The application uses a trained machine learning model to generate well-being predictions.
 
 ### 3. Database Integration
-The application includes database functionality for managing and storing assessment records.
+The application uses SQLite and Flask-SQLAlchemy to store and manage assessment records.
 
 ### 4. REST API
-The application provides API functionality for handling requests and processing input data.
+The application provides the following endpoints:
+
+- `GET /health`: Checks the service status and model availability.
+- `POST /predict`: Receives lifestyle information in JSON format and returns a prediction.
 
 ### 5. Input Validation
-The application checks user inputs and handles invalid values, missing fields, and out-of-range values.
+The application validates user inputs and handles missing fields and invalid values.
 
 ### 6. Testing
-Automated tests are included to check API functionality and validate application behavior.
+Automated tests and API checks are included to verify application functionality and input validation.
 
 ## Well-being Results
 
 The application provides three possible well-being levels:
 
-- Low Well-being
-- Medium Well-being
-- High Well-being
+- Low
+- Medium
+- High
 
-## How to Run
+## How to Run Locally
 
 1. Download and extract the project.
-2. Open the project folder.
+2. Open a terminal inside the project folder.
 3. Install the required dependencies:
 
 ```bash
@@ -130,7 +135,25 @@ pip install -r requirements.txt
 python app.py
 ```
 
-5. Open the application using the local address displayed in the terminal.
+5. Open the local address displayed in the terminal using a web browser.
+
+## Cloud Deployment
+
+The application is deployed using Render.
+
+**Public Application URL:**
+
+https://lifestyle-wellbeing-estimator-hw2.onrender.com
+
+The deployed API was tested successfully:
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| GET /health | HTTP 200 | HTTP 200 |
+| POST /predict with valid input | HTTP 200 | HTTP 200 |
+| POST /predict with invalid input | HTTP 400 | HTTP 400 |
+
+**Deployment Test Result:** ALL CHECKS PASSED.
 
 ## Important Note
 
@@ -148,10 +171,12 @@ This application provides estimated well-being levels for educational purposes o
 
 ## Team Contributions
 
-| Member | Contribution |
-|---|---|
-| Amaal Ibrahim Madani | Home page (index.html) |
-| Rana Abdulaziz Aljehani | About page, README, and team documentation |
-| Raneem Saleem AL-Harbi | CSS styling and responsive design |
-| Nada Eid Alrashidi | JavaScript and user interaction |
-| Bariah Aljhny | Database feature, testing, validation, and ZIP submission |
+The team members contributed to different parts of the project, including:
+
+- Flask application development and form validation.
+- Database integration and record persistence.
+- Machine learning model training and integration.
+- REST API development and testing.
+- Cloud deployment, documentation, and final submission preparation.
+
+Each member's specific contribution is documented according to the group's task division.
