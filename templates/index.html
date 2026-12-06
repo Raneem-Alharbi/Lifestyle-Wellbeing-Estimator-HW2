@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Lifestyle | Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Mental Health Lifestyle</h1>
+    <p class="tagline">Enter your daily habits and see an estimated well-being level.</p>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+        <li><a href="{{ url_for('records') }}">Records</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="introduction" class="intro">
+      <h2>Project Introduction</h2>
+      <p>
+        This prototype shows how daily habits, such as sleep, work, screen time, physical exercise, and stress levels, can be used to estimate a well-being level:
+        <strong>Low</strong>, <strong>Medium</strong> or <strong>High</strong>.
+      </p>
+      
+     <img src="{{ url_for('static', filename='images/HW-image.png') }}"
+     alt="Illustration of a woman in profile with a visible brain, surrounded by circles with icons for a checklist, people, a handshake, a growth chart and a cloud, representing mental well-being and daily life"
+     width="1024"
+     height="1024">
+
+    </section>
+
+    <section id="estimator" class="estimator">
+      <h2>Estimate Your Well-being Level</h2>
+      <p>All fields are required.</p>
+
+      <form id="wellbeingForm" method="POST" action="{{ url_for('home') }}" novalidate>
+
+        <div class="form-group">
+          <label for="age">Age (18 to 64 years)</label>
+          <input type="number" id="age" name="age" min="18" max="64" step="1" placeholder="e.g. 25">
+        </div>
+
+        <div class="form-group">
+          <label for="sleepHours">Sleep hours per night (1 to 12)</label>
+          <input type="number" id="sleepHours" name="sleepHours" min="1" max="12" step="0.1" placeholder="e.g. 7">
+        </div>
+
+        <div class="form-group">
+          <label for="workHours">Work or study hours per week (20 to 60)</label>
+          <input type="number" id="workHours" name="workHours" min="20" max="60" step="1" placeholder="e.g. 40">
+        </div>
+
+        <div class="form-group">
+          <label for="screenTime">Screen time per day in hours (2 to 8)</label>
+          <input type="number" id="screenTime" name="screenTime" min="2" max="8" step="0.1" placeholder="e.g. 5">
+        </div>
+
+        <div class="form-group">
+          <label for="exerciseLevel">Exercise level</label>
+          <select id="exerciseLevel" name="exerciseLevel">
+            <option value="">Choose a level</option>
+            <option value="Low">Low</option>
+            <option value="Moderate">Moderate</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Stress level</legend>
+          <label for="stressLow" class="radio-label">
+            <input type="radio" id="stressLow" name="stressLevel" value="Low"> Low
+          </label>
+          <label for="stressModerate" class="radio-label">
+            <input type="radio" id="stressModerate" name="stressLevel" value="Moderate"> Moderate
+          </label>
+          <label for="stressHigh" class="radio-label">
+            <input type="radio" id="stressHigh" name="stressLevel" value="High"> High
+          </label>
+        </fieldset>
+
+        <button type="submit" id="estimateBtn" class="btn">Estimate Well-being</button>
+      </form>
+
+      
+<div id="errorMessage" class="error-message">
+    {% if errors %}
+        <ul>
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+
+
+      
+<div id="result" class="result-box{% if record %} result-{{ record.prediction|lower }}{% endif %}">
+    {% if success %}
+        <p>{{ success }}</p>
+        {% if record %}
+            <p>Saved as record <strong>{{ record.display_id }}</strong>.</p>
+            <p><strong>Estimated well-being:</strong> {{ record.prediction }} Well-being</p>
+            <p><a href="{{ url_for('records') }}">View all saved records</a></p>
+        {% endif %}
+    {% else %}
+        <p>Your result will appear here.</p>
+    {% endif %}
+</div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+      <h2>How It Works</h2>
+      <p>The prototype follows three simple steps.</p>
+      <ol>
+        <li><strong>Enter your habits.</strong> Fill in all six fields in the form above.</li>
+        <li><strong>Inputs are checked.</strong> The page confirms every value is filled in and inside its allowed range.</li>
+        <li><strong>A predicted level is shown.</strong> A scikit-learn model trained on the Mental Health Lifestyle dataset predicts Low, Medium or High well-being from your inputs, and the result is saved as a record.</li>
+      </ol>
+
+      <h3>What each input means</h3>
+      <article class="info-card">
+        <h4>Sleep, work and screen time</h4>
+        <p>Measure how much of your day goes to rest, obligations and screens.</p>
+      </article>
+      <article class="info-card">
+        <h4>Exercise and stress</h4>
+        <p>Show how active and how pressured you feel.</p>
+      </article>
+      <article class="info-card">
+        <h4>Age</h4>
+        <p>Your age in years (18 to 64).</p>
+      </article>
+    </section>
+
+    <section id="saved-assessments" class="saved-assessments">
+      <h2>Saved Assessments</h2>
+      <p>Every valid submission is saved in a SQLite database. Invalid inputs are never saved.</p>
+      <p><a href="{{ url_for('records') }}">View all saved records</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Members: Nada Eid Alrashidi - 4455082, Amaal Ibrahim madani - 4453972, Raneem Saleem AL-Harbi - 4453591, Rana Abdulaziz AL-Jehani - 4454698, Bariah aljhny - 4452522 </p>
+  </footer>
+
+</body>
+</html>

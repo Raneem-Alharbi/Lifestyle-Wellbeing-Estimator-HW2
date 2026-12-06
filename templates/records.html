@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Lifestyle | Records</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Mental Health Lifestyle</h1>
+    <p class="tagline">Enter your daily habits and see an estimated well-being level.</p>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('records') }}" class="active" aria-current="page">Records</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="saved-records">
+      <h2>Saved Assessments</h2>
+      <p>Total records: <strong>{{ records|length }}</strong></p>
+
+      {% if records %}
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>Age</th>
+              <th>Sleep (hrs)</th>
+              <th>Work (hrs/week)</th>
+              <th>Screen (hrs/day)</th>
+              <th>Exercise</th>
+              <th>Stress</th>
+              <th>Estimated Category</th>
+              <th>Saved At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in records %}
+            <tr>
+              <td>{{ r.display_id }}</td>
+              <td>{{ r.age }}</td>
+              <td>{{ r.sleep_hours }}</td>
+              <td>{{ r.work_hours }}</td>
+              <td>{{ r.screen_time }}</td>
+              <td>{{ r.exercise_level }}</td>
+              <td>{{ r.stress_level }}</td>
+              <td>{{ r.prediction }} Well-being</td>
+              <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p>No records saved yet. Submit the form on the <a href="{{ url_for('home') }}">Home page</a> to create one.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Members: Nada Eid Alrashidi - 4455082, Amaal Ibrahim madani - 4453972, Raneem Saleem AL-Harbi - 4453591, Rana Abdulaziz AL-Jehani - 4454698, Bariah aljhny - 4452522 </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #e0eaf2;
+color: #463555;
+line-height: 1.6;
+}
+
+main {
+width: min(900px, 92%);
+margin: 0 auto;
+}
+
+img {
+  max-width:100% ;
+  display: block;
+  width: 300px;
+  margin:1rem auto ;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(107,76,138, .25);
+}
+
+.site-header {
+background: #6b4c8a;
+color: white;
+padding: 2.2rem 0;
+text-align: center;
+}
+
+.main-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: .6rem .9rem;
+  border-radius: 999px;
+}
+
+.main-nav a:hover {
+  background: #4f3668;
+}
+
+.main-nav a.active {
+  background: #4f3668;
+}
+
+section{
+  margin: 2rem 0;
+  background: white;
+  border: 1px solid #d5e1ef;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+label,legend{
+  display:block;
+  font-weight: bold;
+  margin-bottom: .4rem; 
+  }
+
+input[type="number"],select{
+
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid #d5e1ef;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+fieldset {
+  border: 1px solid #999999;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+input:focus,select:focus{
+  border-color: #6b4c8a;
+}
+
+.radio-label{
+
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 1rem;
+
+}
+
+.btn{
+
+  background:#6b4c8a;
+  color: white;
+  border: none;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+}
+
+.btn:hover{
+
+  background: #4f3668;
+}
+
+.error-message{
+
+  color:red;
+  font-weight:bold ;
+
+}
+
+
+.result-box {
+  background-color: #f2f6fb;
+  border: 1px solid #705579;
+  border-radius: 5px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.info-card {
+  background-color: #f2f6fb;
+  border: 1px solid #d5e1ef;
+  border-radius: 12px;
+  padding: 10px 15px ;
+  margin-top: 1rem;
+}
+
+.info-card h4 {
+  margin: 0 0 5px 0;
+}
+
+.info-card p {
+  margin: 0;
+}
+
+.table-wrapper{
+
+  overflow-x: auto;
+}
+
+table{
+
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+
+}
+
+th,td{
+
+  padding: .85rem;
+  border: 1px solid #dbe4ef;
+  text-align: left;
+}
+
+th{
+  background: #6b4c8a;
+  color: white;
+}
+
+tr:hover{
+
+  background: #e8e2f0;
+}
+
+
+.site-footer{
+  background: #463555;
+  text-align: center;
+  padding: 1.2rem;
+  color:white;
+}
+
+@media (max-width: 720px) {
+  .main-nav ul { flex-direction: column; align-items: center; }
+  .radio-label { display: block; margin-bottom: .4rem; }
+  .btn { width: 100%; }
+  
+}
+
+/* ===== Added so script.js states show properly (same palette) ===== */
+.error-message ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.error-message:empty { display: none; }
+.input-error { border-color: #c0392b !important; outline: 2px solid #f1b0a8; }
+.result-box h3 { margin: 0 0 .4rem; }
+.result-box p { margin: .3rem 0; }
+.result-high   { border-left: 6px solid #2e8b57; }
+.result-medium { border-left: 6px solid #d68910; }
+.result-low    { border-left: 6px solid #c0392b; }
+.result-note   { font-size: .85rem; font-style: italic; color: #6b5a78; }

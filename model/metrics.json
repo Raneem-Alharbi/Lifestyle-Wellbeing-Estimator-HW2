@@ -1,0 +1,54 @@
+{
+  "dataset_rows_used": 3000,
+  "train_rows": 2400,
+  "test_rows": 600,
+  "column_mapping": {
+    "age": "Age",
+    "sleep_hours": "Sleep Hours",
+    "work_hours": "Work Hours per Week",
+    "screen_time": "Screen Time per Day (Hours)",
+    "exercise_level": "Exercise Level",
+    "stress_level": "Stress Level",
+    "target": "Happiness Score"
+  },
+  "target_thresholds": {
+    "p33": 3.9,
+    "p66": 6.8
+  },
+  "class_counts": {
+    "Low": 1011,
+    "Medium": 1003,
+    "High": 986
+  },
+  "cv_accuracy": {
+    "LogisticRegression": 0.33749999999999997,
+    "RandomForest": 0.3441666666666667
+  },
+  "selected_model": "RandomForest",
+  "test_accuracy": 0.33666666666666667,
+  "test_macro_f1": 0.3359025095451913,
+  "baseline_most_frequent_accuracy": 0.33666666666666667,
+  "confusion_matrix_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "confusion_matrix": [
+    [
+      68,
+      70,
+      64
+    ],
+    [
+      66,
+      75,
+      60
+    ],
+    [
+      67,
+      71,
+      59
+    ]
+  ],
+  "sklearn_version": "1.9.1"
+}

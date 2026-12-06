@@ -1,0 +1,6 @@
+Flask
+Flask-SQLAlchemy
+scikit-learn==1.9.1
+pandas
+joblib
+gunicorn
