@@ -101,7 +101,7 @@ The application uses a trained machine learning model to generate well-being pre
 
 ### 3. Database Integration
 
-The application uses SQLite and Flask-SQLAlchemy to store and manage assessment records.
+The application uses SQLite and Flask-SQLAlchemy to store and manage assessment records locally.
 
 ### 4. REST API
 
@@ -160,7 +160,7 @@ The deployed API was tested successfully:
 | POST /predict with valid input | HTTP 200 | HTTP 200 |
 | POST /predict with invalid input | HTTP 400 | HTTP 400 |
 
-**Deployment Test Result:** ALL CHECKS PASSED.
+**Deployment Test Result: ALL CHECKS PASSED.**
 
 ## Important Note
 
