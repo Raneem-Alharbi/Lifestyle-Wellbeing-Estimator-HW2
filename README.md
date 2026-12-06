@@ -1,7 +1,7 @@
 # Mental Health Lifestyle Estimator
 
-**DS432 – Web Development for Data Science**  
-Taibah University
+**DS432 – Web Development for Data Science – Homework 2 (Section F1)**  
+Taibah University – College of Computer Science and Engineering
 
 ## Project Description
 
@@ -59,6 +59,7 @@ Lifestyle-Wellbeing-Estimator-HW2/
 ├── train_model.py
 ├── requirements.txt
 ├── README.md
+├── Evidence_Documentation.pdf
 │
 ├── data/
 ├── model/
@@ -126,6 +127,16 @@ The application provides three possible well-being levels:
 - Medium
 - High
 
+## Dataset and Model Summary
+
+- **Dataset:** Mental Health Lifestyle Dataset (`data/mental_health_lifestyle.csv`), 3000 rows, no missing values.
+- **Input features (same six form fields):** Age, Sleep Hours, Work/Study Hours per Week, Screen Time per Day, Exercise Level (Low/Moderate/High), Stress Level (Low/Moderate/High).
+- **Prediction target:** `Happiness Score`, converted into three classes using the 33rd/66th percentiles: **Low**, **Medium**, **High**.
+- **Model:** scikit-learn pipeline (StandardScaler + OneHotEncoder). Logistic Regression and Random Forest were compared with 5-fold cross-validation; **Random Forest** was selected and saved as `model/wellbeing_model.joblib` (loaded by `predictor.py` when Flask starts).
+- **Evaluation (20% held-out test set, 600 rows):** accuracy **0.337**, macro-F1 0.336. The majority-class baseline is also 0.337.
+- **Note:** the accuracy equals the baseline because this demonstration dataset has almost no relationship between the six inputs and the happiness score (correlations about ±0.02). The model demonstrates the full ML workflow and its integration in Flask and the API; it is not a reliable predictor. Details: `docs/Model_Summary_Student3.md`.
+- **Retrain:** `python train_model.py data/mental_health_lifestyle.csv`
+
 ## How to Run Locally
 
 1. Download and extract the project.
@@ -142,7 +153,15 @@ pip install -r requirements.txt
 python app.py
 ```
 
-5. Open the local address displayed in the terminal using a web browser.
+5. Open the local address displayed in the terminal (normally `http://127.0.0.1:5000`) using a web browser.
+6. Saved records are stored in `instance/wellbeing.db` (created automatically) and remain after stopping and restarting Flask.
+
+To run the automated tests (23 tests):
+
+```bash
+pip install pytest requests
+python -m pytest tests -v
+```
 
 ## Cloud Deployment
 
@@ -150,7 +169,7 @@ The application is deployed using Render.
 
 **Public Application URL:**
 
-https://lifestyle-wellbeing-estimator-hw2.onrender.com
+https://lifestyle-wellbeing-estimator-hw2.onrender.com/
 
 The deployed API was tested successfully:
 
@@ -161,6 +180,10 @@ The deployed API was tested successfully:
 | POST /predict with invalid input | HTTP 400 | HTTP 400 |
 
 **Deployment Test Result: ALL CHECKS PASSED.**
+
+## Evidence
+
+`Evidence_Documentation.pdf` (in the project root) contains the required evidence: Flask + database, invalid input rejected, persistence after restart, and ML + cloud deployment (public URL, `/health`, valid `/predict`, invalid `/predict` = 400). All data are dummy/sample data.
 
 ## Important Note
 
@@ -178,10 +201,12 @@ This application provides estimated well-being levels for educational purposes o
 
 ## Team Contributions
 
-The team members contributed to different parts of the project, including:
+| Member | ID | Role | Contribution |
+|---|---|---|---|
+| Rana Abdulaziz Aljehani | 4454698 | Flask & Form Validation | Converted the HW1 website into a Flask app (routes and templates); kept Home/About, styling and navigation; form submitted with POST; server-side validation with clear error messages (`app.py`, `templates/`). Evidence 2 (invalid input). |
+| Nada Eid Alrashidi | 4455082 | SQLite & Database Persistence | Flask-SQLAlchemy with SQLite; `Record` model (`models.py`); saves valid records only; Records page using database queries; tested persistence after stopping and restarting Flask. Evidence 1 and 3. |
+| Bariah Aljhny | 4452522 | ML Model Training & Integration | Chose the dataset; defined input features and target; trained, evaluated and saved the scikit-learn model (`train_model.py`, `model/`); integrated it into Flask (`predictor.py`) replacing the HW1 simulated result; Dataset & Model Summary. |
+| Amaal Ibrahim Madani | 4453972 | API Development & Testing | `GET /health` and `POST /predict` (JSON) with validation and HTTP 400 for invalid requests (`api.py`); automated tests and deployed-URL check (`tests/`); API test evidence. |
+| Raneem Saleem AL-Harbi | 4453591 | Deployment & Documentation | `requirements.txt` and Render deployment; public URL; tested `/health` and `/predict` after deployment; README and Evidence PDF; organized files and final ZIP. Evidence 4. |
 
-- Flask application development and form validation.
-- Database integration and record persistence.
-- Machine learning model training and integration.
-- REST API development and testing.
-- Cloud deployment, documentation, and final submission preparation.
+All members reviewed the full application and agreed on the input names and validation ranges used by the form, the database, the model and the API.
